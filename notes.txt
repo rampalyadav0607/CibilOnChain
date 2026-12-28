@@ -1,0 +1,149 @@
+Borrower Profile
+
+Identity ID, wallet address, registration status.
+
+2. Borrowing Statistics
+
+Total borrowed amount, borrowing count, outstanding debt.
+
+3. Repayment Statistics
+
+Total repaid, successful repayments, late repayments.
+
+4. Asset Statistics
+
+USDC, ETH, DAI and other asset-wise balances.
+
+5. Risk Information
+
+Liquidation count, default count, risk status.
+
+6. Credit Score Reference
+
+Current score and last score update.
+
+7. Protocol Information
+
+Which authorised protocols contributed credit data.
+
+8. Profile Management
+
+Profile status, creation time and last update.
+
+Module
+Data Retrieval	getLoanDetails()	Individual loan details
+	getBorrowerLoans()	Borrower's loan history
+	getRepaymentHistory()	Repayment records
+	getLoanCount()	Total loan countModule	Functions	Purpose
+
+  //credithistory.sol
+Loan Management	
+            recordBorrow()	New loan record create
+	        updateLoanStatus()	Loan status update
+Repayment Management	
+            recordRepayment()	Repayment transaction record
+	        recordPartialRepayment()	Partial repayment record
+	        recordFullRepayment()	Full repayment record
+Loan Lifecycle	
+            markOverdue()	Loan overdue mark
+	        recordDefault()	Default event record
+	        recordLiquidation()	Liquidation event record
+Transaction Tracking	
+            verifyTransactionReference()	Transaction reference check
+	        preventDuplicateRecord()	Duplicate transaction prevention
+Protocol Tracking	    
+            registerProtocol()	Authorised protocol register
+	        recordProtocolActivity()	External protocol activity record
+Data Retrieval	        
+            getLoanDetails()	Individual loan details
+	        getBorrowerLoans()	Borrower's loan history
+	        getRepaymentHistory()	Repayment records
+	        getLoanCount()	Total loan count
+
+
+creditverification.sol 
+
+Module	Functions
+Protocol Authorization	registerProtocol()
+Protocol Authorization	removeProtocol()
+Borrow Verification	verifyBorrowTransaction()
+Repayment Verification	verifyRepaymentTransaction()
+Signature Verification	verifySignature()
+Transaction Validation	verifyTransactionReference()
+Duplicate Protection	markTransactionProcessed()
+Source Tracking	getTransactionSource()
+Access Control	grantRole() / revokeRole()
+
+
+creditScoring.sol
+
+Module	Functions
+
+Repayment	calculateRepaymentScore()
+
+Loan Completion	calculateLoanCompletionScore()
+
+Late Payment	calculateLatePaymentScore()
+
+Default	calculateDefaultScore()
+
+Liquidation	calculateLiquidationScore()
+
+Borrowing Behaviour	calculateBorrowingBehaviourScore()
+
+History Duration	calculateHistoryDurationScore()
+
+Score Calculation	calculateCreditScore()
+
+Risk Classification	getRiskCategory()
+
+Score Management	updateCreditScore()
+
+Score History	recordScore()
+
+Data Retrieval	getCreditScore()
+
+borrowerId	Unique borrower ID
+assetAddress	Borrowed asset address
+borrowedAmount	Current/latest borrowing amount
+totalBorrowed	Lifetime borrowing amount
+totalRepaid	Lifetime repayment amount
+outstandingDebt	Remaining debt
+borrowingCount	Total borrowing transactions
+repaymentCount	Total repayment transactions
+createdAt	Profile creation timestamp
+lastUpdated	Last update timestamp
+isActive	Whether borrower has outstanding debt
+activeLoan	Number of active loans
+closedLoan	Number of closed loans
+history	Repayment records
+dueDate	Loan repayment deadline
+
+
+
+function 
+create total of allDeposit with different assetAddress 
+create total of allloan with different assetAddress
+create getSingle loanid and assetsIds option 
+
+
+ 
+test
+perform single test_task
+
+creditIdentity mai user id active and deactive karne ke liye onlyowner use karna
+
+import interface files
+recheck borrow and loan function 
+incomplete emit and event
+
+implement protocol safety features in protocol write and read Functions
+
+
+view  all depositAssets ,all borrow,
+view single  borrow ,view single assets withdraw, view withdrawDeposits,payloan,
+risk ,
+
+add borrow and depsit first and first mai last deposit 
+
+agar loan closed ho gya to dusre id bana gya aur same borrow ke saath bhi 

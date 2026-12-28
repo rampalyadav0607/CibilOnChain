@@ -409,9 +409,7 @@ abstract contract CreditRegistry is CreditStorage {
         emit ProfileRisk(user, assetsAddress, protocolAddress, amount, valueInUsd);
     }
 
-    function activeLoan() public {
-
-    }
+    
 
     function missedPayment(
         address user,
@@ -711,12 +709,70 @@ abstract contract CreditRegistry is CreditStorage {
         return riskProfiles;
     }
    
-    function getMissedPayment() external returns(MissedPayment memory) {
+    function getMissedPayment(address user,uint256 missedId) internal view returns(MissedPayment memory) {
 
+        if(user == address(0)) revert InvalidUserId();
+        uint256 identityIds = walletToIdentity[user];
+
+        if (identityIds == 0) revert InvalidUserId(); 
+
+        AssetProfile storage profile = assetProfiles[identityIds];
+
+        MissedPayment memory missedPayments = profile.missedPayments[identityIds][missedId];
+
+        return missedPayments;
     }
 
-    function getLatePayment() external returns(LatePayment memory){
+    function getAllMissedPayment(address user) internal view returns(MissedPayment[] memory) {
 
+        if(user == address(0)) revert InvalidUserId();
+        uint256 identityIds = walletToIdentity[user];
+
+        if (identityIds == 0) revert InvalidUserId(); 
+
+        AssetProfile storage profile = assetProfiles[identityIds];
+
+        MissedPayment[] memory missedPayments = new MissedPayment[](profile.totalMissed);
+
+        for(uint256 i = 1; i<= profile.missedId; i++){
+            MissedPayment storage missed = profile.missedPayments[identityIds][i];
+            if(missed.protocolAddress != address(0)){
+                missedPayments[i-1] = missed;
+            }
+        }
+        return missedPayments;
+    }
+
+
+    function getLatePayment(address user,uint256 lateId) internal view  returns(LatePayment memory){
+        if(user == address(0)) revert InvalidUserId();
+        uint256 identityIds = walletToIdentity[user];
+
+        if (identityIds == 0) revert InvalidUserId(); 
+
+        AssetProfile storage profile = assetProfiles[identityIds];
+        
+        LatePayment memory latePayments = profile.latePayments[identityIds][lateId];
+        return latePayments;
+    }
+
+    function getAllLatePayment(address user) internal view returns(LatePayment[] memory){
+        if(user == address(0)) revert InvalidUserId();
+        uint256 identityIds = walletToIdentity[user];
+
+        if (identityIds == 0) revert InvalidUserId(); 
+
+        AssetProfile storage profile = assetProfiles[identityIds];
+
+        LatePayment[] memory latePayments = new LatePayment[](profile.totalLate);
+
+        for(uint256 i = 1; i<= profile.LateId; i++){
+            LatePayment storage late = profile.latePayments[identityIds][i];
+            if(late.protocolAddress != address(0)){
+                latePayments[i-1] = late;
+            }
+        }
+        return latePayments;
     }
 
     function getClosedLoan(

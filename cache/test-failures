@@ -1,0 +1,1 @@
+{"version":1,"failures":[{"contract":"test/unit/creditIdentity.t.sol:creditIdentity_test","test":"test_createProfile"}]}

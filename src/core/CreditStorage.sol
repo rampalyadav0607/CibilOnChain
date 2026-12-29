@@ -256,21 +256,3 @@ abstract contract CreditStorage {
         uint256 valueInsued
     );
 }
-// Order	Component	Purpose
-// 1	SPDX License	Licence
-// 2	Pragma	Solidity version
-// 3	Imports	External contracts/libraries
-// 4	Errors	Custom errors
-// 5	Interfaces	External interfaces
-// 6	Enums	Constant options
-// 7	Structs	Data structures
-// 8	State Variables	Storage variables
-// 9	Mappings	Data relationships
-// 10	Events	Logs
-// 11	Modifiers	Access checks
-// 12	Constructor / Initializer	Initialisation
-// 13	External Functions	External interactions
-// 14	Public Functions	Public interactions
-// 15	Internal Functions	Internal logic
-// 16	Private Functions	Internal-only logic
-// 17	View / Pure Functions	Read-only logic

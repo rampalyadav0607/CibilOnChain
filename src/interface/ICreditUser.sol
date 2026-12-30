@@ -69,5 +69,14 @@ interface ICreditUser {
     function GetClosedLoan(uint256 loanId,uint256 closedId) external view returns(CreditRegistry.ClosedLoans memory);
 
     function GetAllClosedLoans() external view returns(CreditRegistry.ClosedLoans[] memory);
+
+    function GetMissedPaymentDetails(uint256 missedId) external view returns(CreditRegistry.MissedPayment memory);
     
+
+    function GetAllMissedPayments() external view returns(CreditRegistry.MissedPayment[] memory);
+
+    function GetLatePaymentDetails(uint256 lateId) external view returns(CreditRegistry.LatePayment memory);
+
+    function GetAllLatePayments() external view returns(CreditRegistry.LatePayment[] memory);
+
 }

@@ -75,4 +75,20 @@ contract CreditUser is CreditRegistry,ICreditUser{
     function GetAllClosedLoans() external view override returns(ClosedLoans[] memory){
         return getAllClosedLoan(msg.sender);
     }
+
+    function GetMissedPaymentDetails(uint256 missedId) external view override returns(MissedPayment memory){
+        return getMissedPayment(msg.sender,missedId);
+    }
+
+    function GetAllMissedPayments() external view override returns(MissedPayment[] memory){
+        return getAllMissedPayment(msg.sender);
+    }
+
+    function GetLatePaymentDetails(uint256 lateId) external view override returns(LatePayment memory){
+        return getLatePayment(msg.sender,lateId);
+    }
+
+    function GetAllLatePayments() external view override returns(LatePayment[] memory){
+        return getAllLatePayment(msg.sender);
+    }
 }

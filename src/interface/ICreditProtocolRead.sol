@@ -16,7 +16,7 @@ interface ICreditProtocolRead {
         view
         returns (bool);
 
-    function GetProfile()
+    function GetProfile(address user)
         external
         view
         returns (
@@ -68,7 +68,7 @@ interface ICreditProtocolRead {
 
     function GetLatePaymentDetails(
         address user,
-        uint256 loanId
+        uint256 lateId
     )
         external
         view
@@ -95,7 +95,7 @@ interface ICreditProtocolRead {
 
     function GetMissedPaymentDetails(
         address user,
-        uint256 loanId
+        uint256 missedId
     )
         external
         view

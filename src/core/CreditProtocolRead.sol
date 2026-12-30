@@ -19,18 +19,18 @@ abstract contract CreditProtocolRead is CreditRegistry, ICreditProtocolRead {
         return isRegistered(user);
     }
 
-    function GetProfile() external view override returns(
+    function GetProfile(address user) external view override returns(
         uint256 identityIds,
         uint256 creditScoreValue,
         bool profileActive){
-        (identityIds,creditScoreValue,profileActive) = getProfile(msg.sender);
+        (identityIds,creditScoreValue,profileActive) = getProfile(user);
     }
 
     function GetAssetsDeposit(
         address user,
         address assetAddress,
         address protocolAddress)
-        external view  returns(
+        external view override returns(
         DepositAssets memory depositAsset){
             return getAssetsDeposit(user,assetAddress, protocolAddress);
     }
@@ -71,9 +71,9 @@ abstract contract CreditProtocolRead is CreditRegistry, ICreditProtocolRead {
 
     function GetLatePaymentDetails(
         address user,
-        uint256 loanId)
+        uint256 lateId)
         external view override returns (LatePayment memory){
-        return getLatePayment(user,loanId);
+        return getLatePayment(user,lateId);
     }
 
 
@@ -97,14 +97,13 @@ abstract contract CreditProtocolRead is CreditRegistry, ICreditProtocolRead {
 
     function GetMissedPaymentDetails(
         address user,
-        uint256 loanId)
+        uint256 missedId)
         external view override returns (MissedPayment memory){
-        return getMissedPayment(user,loanId);
+        return getMissedPayment(user,missedId);
     }
 
-    function GetAllMissedPayments(address user) external view returns(MissedPayment[] memory){
+    function GetAllMissedPayments(address user) external view override returns(MissedPayment[] memory){
         return getAllMissedPayment(user);
     }
-
 
 }

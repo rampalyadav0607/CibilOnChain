@@ -5,7 +5,7 @@ import {CreditRegistry} from "src/core/CreditRegistry.sol";
 
 contract CreditUser is CreditRegistry{
 
-    function activateProfile()public returns (uint256){
+    function activateUserProfile()public returns (uint256){
         return createProfile(msg.sender);
     }
 
@@ -13,32 +13,24 @@ contract CreditUser is CreditRegistry{
         return getIdentity(msg.sender);   
     }
     
-    function isRegistered()external view returns(bool){
+    function isUserRegistered()external view returns(bool){
         return isRegistered(msg.sender);
     }
     
-    function GetProfile()external view returns(
-        uint256 identityIds,
-        uint256 creditScoreValue,
-        bool profileActive
-    ){
-        (identityIds,creditScoreValue,profileActive) = getProfile(msg.sender);
-    }
-
-       function GetIdentity(address user)external view returns(Identity memory){
-        return getIdentity(user);
-    }
-
-    function IsRegistered(address user)external view returns(bool){
-        return isRegistered(user);
-    }
-
     function GetUserProfile()external view returns(
         uint256 identityIds,
         uint256 creditScoreValue,
         bool profileActive
     ){
         (identityIds,creditScoreValue,profileActive) = getProfile(msg.sender);
+    }
+
+       function GetUserIdentity(address user)external view returns(Identity memory){
+        return getIdentity(user);
+    }
+
+    function isUserRegistered(address user)external view returns(bool){
+        return isRegistered(user);
     }
 
     function GetUserAssetsDeposit(address assetAddress,address protocolAddress)external view returns(

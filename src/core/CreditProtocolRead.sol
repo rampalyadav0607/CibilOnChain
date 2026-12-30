@@ -11,13 +11,14 @@ abstract contract CreditProtocolRead is CreditRegistry{
         return getIdentity(user);
     }
 
+
     function IsRegistered(
         address user) 
         external view returns(bool){
         return isRegistered(user);
     }
 
-    function GetUserProfile() external view returns(
+    function GetProfile() external view returns(
         uint256 identityIds,
         uint256 creditScoreValue,
         bool profileActive){
@@ -66,5 +67,43 @@ abstract contract CreditProtocolRead is CreditRegistry{
         external view returns(ActiveLoan[] memory){
         return getAllLoans(user);        
     }
-    
+
+    function GetLatePaymentDetails(
+        address user,
+        uint256 loanId)
+        external view returns (LatePayment memory){
+        return getLatePayment(user,loanId);
+    }
+
+
+    function GetAllLatePayments(
+        address user)
+        external view returns(LatePayment[] memory){
+        return getAllLatePayment(user);
+    }
+
+    function GetClosedLoanDetails(
+        address user,
+        uint256 loanId,
+        uint256 closedId)
+        external view returns (ClosedLoans memory){
+        return getClosedLoan(user,loanId,closedId);
+    }
+
+    function GetAllClosedLoans(address user) external view returns(ClosedLoans[] memory){
+        return getAllClosedLoan(user);
+    }
+
+    function GetMissedPaymentDetails(
+        address user,
+        uint256 loanId)
+        external view returns (MissedPayment memory){
+        return getMissedPayment(user,loanId);
+    }
+
+    function GetAllMissedPayments(address user) external view returns(MissedPayment[] memory){
+        return getAllMissedPayment(user);
+    }
+
+
 }

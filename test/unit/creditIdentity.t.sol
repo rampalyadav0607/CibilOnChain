@@ -22,7 +22,7 @@ contract creditIdentity_test is Test{
       console.log("identity alice",id);
       vm.stopPrank();
       vm.startPrank(bob);  
-      uint256 id1 = creditSystem.activateProfile();
+      uint256 id1 = creditSystem.activateUserProfile();
       console.log("identity bob",id1);
       vm.stopPrank();
 

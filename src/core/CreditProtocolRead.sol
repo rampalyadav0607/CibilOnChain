@@ -2,23 +2,24 @@
 pragma solidity ^0.8.33;
 
 import {CreditRegistry} from "src/core/CreditRegistry.sol";
+import {ICreditProtocolRead} from "src/interface/ICreditProtocolRead.sol";
 
-abstract contract CreditProtocolRead is CreditRegistry{
+abstract contract CreditProtocolRead is CreditRegistry, ICreditProtocolRead {
 
     function GetIdentity(
         address user) 
-        external view returns(Identity memory){
+        external view override returns(Identity memory){
         return getIdentity(user);
     }
 
 
     function IsRegistered(
         address user) 
-        external view returns(bool){
+        external view override returns(bool){
         return isRegistered(user);
     }
 
-    function GetProfile() external view returns(
+    function GetProfile() external view override returns(
         uint256 identityIds,
         uint256 creditScoreValue,
         bool profileActive){
@@ -29,15 +30,15 @@ abstract contract CreditProtocolRead is CreditRegistry{
         address user,
         address assetAddress,
         address protocolAddress)
-        external view returns(
+        external view  returns(
         DepositAssets memory depositAsset){
             return getAssetsDeposit(user,assetAddress, protocolAddress);
     }
 
     function GetAllAssetsDeposit(
         address user) 
-        internal view returns(
-        DepositAssets[] memory depositAssets){
+        external view override returns(
+        CreditRegistry.DepositAssets[] memory depositAssets){
         return getAllAssetsDeposit(user); 
     }  
 
@@ -45,40 +46,40 @@ abstract contract CreditProtocolRead is CreditRegistry{
         address user,
         address assetAddress,
         address protocolAddress) 
-        external view returns (uint256[] memory){
+        external view override returns (uint256[] memory){
         return getAssetLoanIds(user,assetAddress,protocolAddress);
     }
 
     function GetLoanDetails(
     address user,
     uint256 loanId)
-    external view returns (ActiveLoan memory){
+    external view override returns (ActiveLoan memory){
         return getLoanDetails(user,loanId);
     }
 
     function GetActiveLoans(
         address user) 
-        external view returns (ActiveLoan[] memory){
+        external view override returns (ActiveLoan[] memory){
         return getActiveLoans(user);
     }
 
     function GetAllLoans(
         address user)
-        external view returns(ActiveLoan[] memory){
+        external view override returns(ActiveLoan[] memory){
         return getAllLoans(user);        
     }
 
     function GetLatePaymentDetails(
         address user,
         uint256 loanId)
-        external view returns (LatePayment memory){
+        external view override returns (LatePayment memory){
         return getLatePayment(user,loanId);
     }
 
 
     function GetAllLatePayments(
         address user)
-        external view returns(LatePayment[] memory){
+        external view override returns(LatePayment[] memory){
         return getAllLatePayment(user);
     }
 
@@ -86,18 +87,18 @@ abstract contract CreditProtocolRead is CreditRegistry{
         address user,
         uint256 loanId,
         uint256 closedId)
-        external view returns (ClosedLoans memory){
+        external view override returns (ClosedLoans memory){
         return getClosedLoan(user,loanId,closedId);
     }
 
-    function GetAllClosedLoans(address user) external view returns(ClosedLoans[] memory){
+    function GetAllClosedLoans(address user) external view override returns(ClosedLoans[] memory){
         return getAllClosedLoan(user);
     }
 
     function GetMissedPaymentDetails(
         address user,
         uint256 loanId)
-        external view returns (MissedPayment memory){
+        external view override returns (MissedPayment memory){
         return getMissedPayment(user,loanId);
     }
 

@@ -59,4 +59,20 @@ contract CreditUser is CreditRegistry,ICreditUser{
     function GetUserAllLoans() external view  override returns(ActiveLoan[] memory){
         return getAllLoans(msg.sender);        
     }
+
+    function GetRiskProfile(uint256 riskId) external view override returns(RiskProfile memory){
+        return getRiskProfile(msg.sender,riskId);
+    }
+
+    function GetALLRiskProfiles() external view override returns(RiskProfile[] memory){
+        return getAllRiskProfile(msg.sender);
+    }
+    
+    function GetClosedLoan(uint256 loanId,uint256 closedId) external view override returns(ClosedLoans memory){
+        return getClosedLoan(msg.sender,loanId,closedId);
+    }
+
+    function GetAllClosedLoans() external view override returns(ClosedLoans[] memory){
+        return getAllClosedLoan(msg.sender);
+    }
 }

@@ -106,4 +106,7 @@ abstract contract CreditProtocolRead is CreditRegistry, ICreditProtocolRead {
         return getAllMissedPayment(user);
     }
 
+    function GetALLRiskProfiles(address user) external view override returns(RiskProfile[] memory){
+        return getAllRiskProfile(user);
+    }
 }

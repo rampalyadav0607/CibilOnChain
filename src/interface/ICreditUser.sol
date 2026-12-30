@@ -61,4 +61,13 @@ interface ICreditUser {
         external
         view
         returns (CreditRegistry.ActiveLoan[] memory);
+
+    function GetRiskProfile(uint256 riskId) external view returns(CreditRegistry.RiskProfile memory);
+
+    function GetALLRiskProfiles() external view  returns(CreditRegistry.RiskProfile[] memory);
+
+    function GetClosedLoan(uint256 loanId,uint256 closedId) external view returns(CreditRegistry.ClosedLoans memory);
+
+    function GetAllClosedLoans() external view returns(CreditRegistry.ClosedLoans[] memory);
+    
 }

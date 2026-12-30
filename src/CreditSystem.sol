@@ -14,7 +14,7 @@ import {CreditUser} from "./core/CreditUser.sol";
 import {CreditProtocolRead} from "./core/CreditProtocolRead.sol";
 import {CreditProtocolWrite} from "./core/CreditProtocolWrite.sol";
 
-contract CreditSystem is
+abstract contract CreditSystem is
     Initializable,
     UUPSUpgradeable,
     OwnableUpgradeable,

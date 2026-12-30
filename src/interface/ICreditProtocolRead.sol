@@ -105,4 +105,16 @@ interface ICreditProtocolRead {
         external
         view
         returns (CreditRegistry.MissedPayment[] memory);
+
+    function GetRiskProfile(
+        address user,
+        uint256 riskId)
+        external view 
+        returns (CreditRegistry.RiskProfile memory);
+
+    function GetALLRiskProfiles(
+        address user) 
+        external view 
+        returns(CreditRegistry.RiskProfile[] memory);
+    
 }

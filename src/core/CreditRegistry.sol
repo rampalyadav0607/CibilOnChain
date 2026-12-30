@@ -677,7 +677,7 @@ abstract contract CreditRegistry is CreditStorage {
 
     
 
-    function getRiskProfile(address user,uint256 riskId) external view returns(RiskProfile memory){
+    function getRiskProfile(address user,uint256 riskId)internal view returns(RiskProfile memory){
         if(user == address(0)) revert InvalidUserId();
         uint256 identityIds = walletToIdentity[user];
 
